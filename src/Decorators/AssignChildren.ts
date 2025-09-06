@@ -16,7 +16,7 @@ export function AssignChildren(fn?: () => void) {
       this.children = new Map();
 
       childrenArray.forEach((child, index) => {
-        const key = `${child.constructor.name}_${index}`;
+        const key = `${child.constructor.name}}`;
         child.parent = this;
         this.children.set(key, child);
       });
