@@ -7,6 +7,7 @@ function execTreeNaive(node, incomingInputs = {}) {
         let result = {};
         if (typeof node.code === "function") {
             result = node.code?.call(node) || {};
+            console.log("result of execNaive at, ", node, result);
         }
         node.outputs = { ...result };
         const nextInputs = { ...node.outputs };

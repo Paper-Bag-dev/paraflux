@@ -8,7 +8,7 @@ function AssignChildren(fn) {
             const childrenArray = original.apply(this, args);
             this.children = new Map();
             childrenArray.forEach((child, index) => {
-                const key = `${child.constructor.name}}`;
+                const key = `${child.constructor.name}`;
                 child.parent = this;
                 this.children.set(key, child);
             });
