@@ -6,7 +6,8 @@ abstract class SuperNode<P = Record<string, any>> {
   inputs: P;
   outputs: Record<string, any> = {};
   meta: Record<string, any> = {};
-  children: Array<Node | SuperNode> = [];
+  children: Map<string, Node | SuperNode> = new Map();
+  parent: Node | SuperNode | null = null;
 
   constructor(inputs?: P) {
     this.inputs = inputs ?? {} as P;

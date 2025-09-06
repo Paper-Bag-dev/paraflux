@@ -6,7 +6,8 @@ class SuperNode {
     inputs;
     outputs = {};
     meta = {};
-    children = [];
+    children = new Map();
+    parent = null;
     constructor(inputs) {
         this.inputs = inputs ?? {};
     }

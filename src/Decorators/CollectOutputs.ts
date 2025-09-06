@@ -1,7 +1,7 @@
 import { Node } from "../core";
 
 
-export function Collect<
+export function CollectOutputs<
   T extends Node,
   A extends any[],
   R extends Record<string, any>

@@ -5,7 +5,8 @@ declare abstract class SuperNode<P = Record<string, any>> {
     inputs: P;
     outputs: Record<string, any>;
     meta: Record<string, any>;
-    children: Array<Node | SuperNode>;
+    children: Map<string, Node | SuperNode>;
+    parent: Node | SuperNode | null;
     constructor(inputs?: P);
     static createNode(props: Record<string, any> | null, ...children: Array<NodeConstructor>): (Node<any> | SuperNode<any>)[];
     abstract code?(): Record<string, any>;

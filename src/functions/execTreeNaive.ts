@@ -14,8 +14,8 @@ export function execTreeNaive(node: Node | SuperNode, incomingInputs: Record<str
 
     const nextInputs = { ...node.outputs };
 
-    if (node.children && node.children.length > 0) {
-        for (const child of node.children) {
+    if (node.children && node.children.size > 0) {
+        for (const [key, child] of node.children) {
             execTreeNaive(child, nextInputs);
         }
     }

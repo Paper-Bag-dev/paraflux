@@ -1,9 +1,9 @@
-import { Assign } from "./AssignChildren";
+import { AssignChildren } from "./AssignChildren";
 import { CollectMetadata } from "./CollectMetadata";
-import { Collect } from "./CollectOutputs";
+import { CollectOutputs } from "./CollectOutputs";
 
 export {
-    Assign,
-    Collect,
+    AssignChildren,
+    CollectOutputs,
     CollectMetadata
 }

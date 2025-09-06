@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Collect = Collect;
-function Collect(fn) {
+exports.CollectOutputs = CollectOutputs;
+function CollectOutputs(fn) {
     return function (target, propertyKey, descriptor) {
         const original = descriptor.value;
         descriptor.value = function (...args) {

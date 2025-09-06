@@ -4,8 +4,10 @@ const types_1 = require("../../types");
 class Node {
     __type = types_1.type.Node;
     inputs;
+    createdAt = new Date();
     outputs = {};
-    children = [];
+    children = new Map();
+    parent = null;
     constructor(inputs) {
         this.inputs = inputs ?? {};
     }

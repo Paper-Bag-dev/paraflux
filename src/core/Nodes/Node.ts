@@ -4,8 +4,10 @@ import SuperNode from "./SuperNodes";
 abstract class Node<P = Record<string, any>>{
     __type: type.Node = type.Node;
     inputs: P;
+    createdAt: Date = new Date();
     outputs: Record<string, any> = {};
-    children: Node[] = [];
+    children: Map<string, Node | SuperNode> = new Map();
+    parent: Node | SuperNode | null = null;
 
     constructor(inputs?: P){
         this.inputs = inputs ?? {} as P;
