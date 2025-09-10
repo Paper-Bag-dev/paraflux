@@ -4,10 +4,11 @@ exports.execTreeNaive = execTreeNaive;
 function execTreeNaive(node, incomingInputs = {}) {
     try {
         node.inputs = { ...incomingInputs };
+        console.log("Running node:", node.constructor.name, "code?", node.code);
+        console.log("Children:", node.children?.size);
         let result = {};
         if (typeof node.code === "function") {
             result = node.code?.call(node) || {};
-            console.log("result of execNaive at, ", node, result);
         }
         node.outputs = { ...result };
         const nextInputs = { ...node.outputs };

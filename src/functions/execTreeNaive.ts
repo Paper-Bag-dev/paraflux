@@ -4,11 +4,12 @@ import SuperNode from "../core/Nodes/SuperNodes";
 export function execTreeNaive(node: Node | SuperNode, incomingInputs: Record<string, any> = {}) {
     try {
     node.inputs = { ...incomingInputs };
+    console.log("Running node:", node.constructor.name, "code?", node.code);
+console.log("Children:", node.children?.size);
 
     let result: Record<string, any> = {};
     if (typeof node.code === "function") {
         result = node.code?.call(node) || {};
-        console.log("result of execNaive at, ", node, result);
     }
 
     node.outputs = { ...result };
