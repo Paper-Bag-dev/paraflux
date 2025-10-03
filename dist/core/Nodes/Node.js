@@ -28,5 +28,12 @@ class Node {
         }
         return output;
     }
+    object() {
+        return {
+            refName: this.constructor.name,
+            type: this.__type,
+            children: this.children
+        };
+    }
 }
 exports.default = Node;

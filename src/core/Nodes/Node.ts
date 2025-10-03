@@ -34,6 +34,14 @@ abstract class Node<P = Record<string, any>>{
         }
         return output;
     }
+
+    object(){
+        return {
+            refName: this.constructor.name,
+            type: this.__type,
+            children: this.children
+        }
+    }
 }
 
 export default Node;

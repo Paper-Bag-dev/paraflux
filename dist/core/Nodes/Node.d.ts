@@ -12,5 +12,10 @@ declare abstract class Node<P = Record<string, any>> {
     abstract code(): Record<string, any>;
     abstract render(): (Node | SuperNode)[];
     output(): Record<string, any>;
+    object(): {
+        refName: string;
+        type: type.Node;
+        children: Map<string, Node<Record<string, any>> | SuperNode<Record<string, any>>>;
+    };
 }
 export default Node;
